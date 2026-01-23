@@ -1,27 +1,47 @@
-import { useEffect, useState } from "react";
+import { useState, useEffect, useRef } from "react";
 
-function EmployeeSearchBar({
-  setSearch,
-}: {
+interface EmployeeSearchBarProps {
   setSearch: (query: string) => void;
-}) {
-  const [inputValue, setinputValue] = useState("");
+}
+
+function EmployeeSearchBar({ setSearch }: EmployeeSearchBarProps) {
+  const [inputValue, setInputValue] = useState("");
+  const debounceTimerRef = useRef<any>(null);
 
   useEffect(() => {
-    if (inputValue) {
-      setSearch(inputValue);
+    if (debounceTimerRef.current) {
+      clearTimeout(debounceTimerRef.current);
     }
-  }, [inputValue]);
+    debounceTimerRef.current = setTimeout(() => {
+      setSearch(inputValue);
+    }, 300);
+    return () => {
+      if (debounceTimerRef.current) {
+        clearTimeout(debounceTimerRef.current);
+      }
+    };
+  }, [inputValue, setSearch]);
 
   return (
-    <input
-      type="text"
-      value={inputValue}
-      onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
-        setinputValue(e.target.value)
-      }
-      className="border border-red-500"
-    />
+    <div className="relative">
+      <input
+        type="search"
+        value={inputValue}
+        onChange={(e) => setInputValue(e.target.value)}
+        placeholder="Search employees..."
+        aria-label="Search employees"
+        className="w-64 px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+      />
+      {inputValue && (
+        <button
+          onClick={() => setInputValue("")}
+          className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600"
+          aria-label="Clear search"
+        >
+          ✕
+        </button>
+      )}
+    </div>
   );
 }
 
