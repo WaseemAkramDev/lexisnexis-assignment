@@ -12,3 +12,12 @@ export interface Employee {
     available: number;
   };
 }
+
+//need to remove this later
+//@ts-ignore
+export enum sortColumns {
+  NAME = "name",
+  LOCATION = "location",
+  ROLE = "role",
+  STATUS = "status",
+}

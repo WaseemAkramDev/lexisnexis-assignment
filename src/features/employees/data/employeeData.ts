@@ -40,7 +40,7 @@ function getRandomItems(arr: string[], count: number) {
   return arr.sort(() => 0.5 - Math.random()).slice(0, count);
 }
 
-export const employeesList = Array.from({ length: 1000 }, (_, i) => {
+export const employeesList = Array.from({ length: 20 }, (_, i) => {
   const available = 24;
   const availed = Math.floor(Math.random() * (available + 1));
 
